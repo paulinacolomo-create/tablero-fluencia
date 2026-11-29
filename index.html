@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centro de ventas | Demostración FluencIA</title>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='60 36 200 258'%3E%3Cpath d='M160 290 C95 290 62 245 68 195 C72 160 92 140 100 118 C108 140 116 150 126 150 C118 115 132 70 170 40 C166 80 188 100 205 118 C212 105 214 92 212 80 C240 110 258 150 254 195 C250 250 215 290 160 290 Z' fill='%23F5A33A'/%3E%3C/svg%3E">
 <style>
 :root{
   color-scheme: light;
-  --brand-600:#E5158C; --brand-700:#CA127B; --brand-900:#7E0C4D;
-  --brand-100:#FCDBEE; --brand-50:#FEF3F9;
-  --ink-900:#1D1620; --ink-700:#533F5B; --ink-500:#9A7DA6;
-  --paper:#F8F1F1; --surface:#FFFFFF; --line:#E8D0D0;
-  --jade:#1E765D; --amber:#976211;
-  --font-display:"General Sans",ui-sans-serif,system-ui,sans-serif;
-  --font-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --bg:#FAF6F4; --card:#FFFFFF; --ink:#1B1620; --ink-2:#4A4150; --ink-3:#766B7C; --line:#E6DCE0;
+  --pink:#E0529C; --pink-dark:#B8337A; --pink-50:#FCE9F2;
+  --lila:#B98AF5; --lila-50:#F3EBFE;
+  --mint:#8FE0A0; --mint-50:#E9F8EC;
+  --orange:#F5A33A; --orange-50:#FFF4E2;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter",ui-sans-serif,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink-900);font-family:var(--font-body);font-size:15px;line-height:1.5}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--ink-900)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:20px}
-.overline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-700);font-weight:600}
-h1{font-size:30px;line-height:1.15;margin-top:6px}
-.demo-tag{background:var(--brand-100);color:var(--brand-900);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;white-space:nowrap}
-nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto}
-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 18px;font:500 15px var(--font-body);color:var(--ink-700);cursor:pointer;margin-bottom:-1px;white-space:nowrap}
-nav button:hover{color:var(--ink-900)}
-nav button[aria-selected="true"]{color:var(--brand-700);border-bottom-color:var(--brand-600)}
+.overline{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+h1{font-size:42px;line-height:1.1;margin-top:6px}
+.demo-tag{background:var(--mint);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500;white-space:nowrap}
+nav{display:flex;gap:8px;margin-bottom:28px;overflow-x:auto;padding-bottom:4px}
+nav button{background:none;border:1.5px solid transparent;border-radius:999px;padding:9px 18px;font:500 15px var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+nav button:hover{border-color:var(--ink);color:var(--ink)}
+nav button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 section.tab{display:none}
 section.tab.on{display:block}
 .grid{display:grid;gap:16px}
@@ -37,139 +38,147 @@ section.tab.on{display:block}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g2{grid-template-columns:repeat(2,1fr)}
 .mt{margin-top:16px}
-.card{background:var(--surface);border-radius:16px;padding:22px}
-.card h2{font-size:18px;margin-bottom:4px}
-.sub{color:var(--ink-700);font-size:14px;margin-bottom:16px}
-.kpi .label{font-size:13px;color:var(--ink-700)}
-.kpi .num{font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.1;margin-top:6px}
-.kpi .note{font-size:13px;color:var(--ink-700);margin-top:4px}
-.section-title{font-size:20px;margin:32px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h2{font-size:24px;margin-bottom:4px}
+.sub{color:var(--ink-2);font-size:14px;margin-bottom:16px}
+.kpi .label{font-size:13px;color:var(--ink-2)}
+.kpi .num{font-family:var(--serif);font-size:44px;line-height:1.05;margin-top:6px}
+.kpi .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.section-title{font-size:30px;margin:32px 0 14px}
 .call{display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:start}
-.call .time{font-family:var(--font-display);font-weight:600;font-size:22px}
+.call .time{font-family:var(--serif);font-size:32px;line-height:1.1}
 .call .who{font-weight:600}
-.call .meta{color:var(--ink-700);font-size:14px}
-.call p{font-size:14px;margin-top:10px;color:var(--ink-900)}
-.call .q{margin-top:10px;background:var(--brand-50);border-radius:10px;padding:10px 12px;font-size:14px}
-.score{text-align:center;min-width:76px}
-.score .n{font-family:var(--font-display);font-weight:600;font-size:28px;color:var(--brand-700);line-height:1}
-.score .t{font-size:12px;color:var(--ink-700);margin-top:4px}
-.src{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700);font-weight:600;margin-bottom:4px}
+.call .meta{color:var(--ink-2);font-size:14px}
+.call p{font-size:14px;margin-top:10px;color:var(--ink)}
+.call .q{margin-top:10px;background:var(--lila-50);border-radius:12px;padding:10px 12px;font-size:14px}
+.score{text-align:center;min-width:84px;background:var(--pink-50);border:1.5px solid var(--ink);border-radius:16px;padding:10px 8px}
+.score .n{font-family:var(--serif);font-size:38px;color:var(--pink-dark);line-height:1}
+.score .t{font-size:12px;color:var(--ink-2);margin-top:4px}
+.src{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:4px}
 .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-900);border-radius:10px;padding:7px 12px;font:500 13px var(--font-body);cursor:pointer}
-.btn:hover{background:var(--brand-50)}
-.btn.primary{background:var(--brand-100);border-color:var(--brand-100);color:var(--brand-900)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+.btn:hover{background:var(--lila-50)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--ink-2)}
 .btn svg{flex:none}
 .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.chip{background:var(--brand-100);color:var(--brand-900);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
-.chip.plain{background:var(--paper);color:var(--ink-700)}
+.chip{background:var(--lila-50);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500}
+.chip.plain{background:#F1EBEE;color:var(--ink-2)}
 ul.tasks{list-style:none}
 ul.tasks li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 ul.tasks li:first-child{border-top:0;padding-top:4px}
-.box{width:18px;height:18px;border:1.5px solid var(--ink-500);border-radius:5px}
-.due{font-size:13px;color:var(--ink-700)}
+.box{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:5px}
+.due{font-size:13px;color:var(--ink-2)}
 ul.leads{list-style:none}
 ul.leads li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 ul.leads li:first-child{border-top:0;padding-top:4px}
 ul.leads .nm{font-weight:600}
-ul.leads .why{font-size:13px;color:var(--ink-700)}
-ul.leads .sc{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--brand-700);text-align:right;min-width:44px}
+ul.leads .why{font-size:13px;color:var(--ink-2)}
+ul.leads .sc{font-family:var(--serif);font-size:30px;color:var(--pink-dark);text-align:right;min-width:52px}
 ul.list{list-style:none}
 ul.list li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
 ul.list li:first-child{border-top:0;padding-top:4px}
 ul.list li strong{font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--ink-700);font-size:13px;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:600;color:var(--ink-2);font-size:13px;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right;padding-right:0}
 .stage{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1.5px solid var(--ink)}
 .bars{display:grid;gap:10px}
 .brow{display:grid;grid-template-columns:150px 1fr 120px;gap:14px;align-items:center;font-size:14px}
-.brow .track{height:22px}
-.brow .track div{height:22px;border-radius:0 4px 4px 0;min-width:4px}
-.brow .val{text-align:right;color:var(--ink-700)}
+.brow .track{height:24px}
+.brow .track div{height:24px;border-radius:0 8px 8px 0;min-width:4px;border:1.5px solid var(--ink);border-left:0}
+.brow .val{text-align:right;color:var(--ink-2)}
 .srow{display:grid;grid-template-columns:170px 1fr 56px;gap:14px;align-items:center;font-size:14px}
-.srow .track{height:22px;background:var(--brand-50);border-radius:4px}
-.srow .track div{height:22px;border-radius:4px;background:var(--brand-600)}
+.srow .track{height:24px;background:var(--pink-50);border-radius:8px}
+.srow .track div{height:24px;border-radius:8px;background:var(--pink);border:1.5px solid var(--ink)}
 .srow .val{text-align:right;font-weight:600}
-.callout{margin-top:16px;background:var(--brand-50);border-radius:10px;padding:10px 12px;font-size:14px}
-.docs .card h3{font-size:17px;margin-bottom:6px}
-.docs .card p{font-size:14px;color:var(--ink-700)}
-.docs .card .foot{margin-top:14px;font-size:13px;color:var(--ink-700)}
-.tool .cat{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-700);font-weight:600}
-.tool h3{font-size:18px;margin:6px 0 6px}
-.tool p{font-size:14px;color:var(--ink-700)}
+.warm .srow .track{background:var(--orange-50)}
+.warm .srow .track div{background:var(--orange)}
+.callout{margin-top:16px;background:var(--lila-50);border-radius:12px;padding:10px 12px;font-size:14px}
+.docs .card h3{font-size:22px;margin-bottom:6px}
+.docs .card p{font-size:14px;color:var(--ink-2)}
+.docs .card .foot{margin-top:14px;font-size:13px;color:var(--ink-3)}
+.tool .cat{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.tool h3{font-size:24px;margin:6px 0 6px}
+.tool p{font-size:14px;color:var(--ink-2)}
 .tool .state{margin-top:14px;font-size:13px}
 .run{display:grid;grid-template-columns:1fr 150px 150px 110px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
 .run:first-of-type{border-top:0}
 .run .name{font-weight:600}
-.run .d{color:var(--ink-700);font-size:13px}
+.run .d{color:var(--ink-2);font-size:13px}
 .state{display:inline-flex;align-items:center;gap:8px;font-weight:500}
-.state i{width:9px;height:9px;border-radius:50%;background:var(--jade);display:inline-block}
-.colhead{display:grid;grid-template-columns:1fr 150px 150px 110px;gap:16px;font-size:13px;color:var(--ink-700);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.delta{font-size:13px;color:var(--jade);font-weight:500;margin-top:4px}
-.modal{position:fixed;inset:0;background:rgba(29,22,32,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.state i{width:10px;height:10px;border-radius:50%;background:var(--mint);border:1.5px solid var(--ink);display:inline-block}
+.colhead{display:grid;grid-template-columns:1fr 150px 150px 110px;gap:16px;font-size:13px;color:var(--ink-2);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.delta{display:inline-block;font-size:12px;color:var(--ink);font-weight:500;margin-top:8px;background:var(--mint-50);border-radius:999px;padding:2px 10px}
+.modal{position:fixed;inset:0;background:rgba(27,22,32,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
 .modal[hidden]{display:none}
-.sheet{background:var(--surface);border-radius:16px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:28px;position:relative}
-.sheet h2{font-size:22px;margin:6px 0 2px}
-.sheet .subt{font-size:14px;color:var(--ink-700)}
-.sheet h3{font-size:15px;margin:18px 0 4px}
+.sheet{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:28px;position:relative}
+.sheet h2{font-size:30px;margin:6px 0 2px}
+.sheet .subt{font-size:14px;color:var(--ink-2)}
+.sheet h3{font-size:20px;margin:18px 0 4px}
 .sheet p{font-size:14px}
-.sheet .close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink-700);cursor:pointer}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink-900);color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30;max-width:90vw}
-#tip{position:fixed;pointer-events:none;background:var(--ink-900);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .08s;z-index:9;white-space:nowrap}
-.mb{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-size:11px;color:var(--ink-700);margin-top:6px}
+.sheet .close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink-2);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30;max-width:90vw}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .08s;z-index:9;white-space:nowrap}
+.mb{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-size:11px;color:var(--ink-2);margin-top:6px}
 .kpi .delta+.mb{margin-top:12px}
-.mb .tr{height:6px}
-.mb .tr div{height:6px;border-radius:3px}
+.mb .tr{height:8px}
+.mb .tr div{height:8px;border-radius:4px}
 .sec{display:flex;align-items:center;gap:10px;margin:32px 0 14px}
-.sec h2{font-size:20px}
-.sec .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-100);color:var(--brand-700);display:grid;place-items:center;flex:none}
-.tint{border-radius:16px;padding:20px 22px}
-.tint .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-700)}
-.tint .big{font-family:var(--font-display);font-weight:600;font-size:46px;line-height:1.05;margin-top:8px}
-.tint .note{font-size:13px;color:var(--ink-700);margin-top:6px}
-.t1{background:var(--brand-100)}
-.t2{background:var(--brand-50);border:1px solid var(--brand-100)}
-.t3{background:var(--surface);border:1px solid var(--line)}
+.sec h2{font-size:30px}
+.sec .ic{width:32px;height:32px;border-radius:50%;background:var(--lila);border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;flex:none}
+.tint{border:1.5px solid var(--ink);border-radius:20px;padding:20px 22px}
+.tint .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-2)}
+.tint .big{font-family:var(--serif);font-size:60px;line-height:1.05;margin-top:8px}
+.tint .note{font-size:13px;color:var(--ink-2);margin-top:6px}
+.t1{background:var(--mint-50)}
+.t2{background:var(--lila-50)}
+.t3{background:var(--orange-50)}
 .funnel .ftitle{font-weight:600;font-size:15px;margin-bottom:6px}
-.funnel .ftitle i{font-style:normal;color:var(--ink-500);margin:0 4px}
+.funnel .ftitle i{font-style:normal;color:var(--ink-3);margin:0 4px}
 .funnel .frow{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:center;margin-top:10px}
-.funnel .bar{height:44px;border-radius:10px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap}
-.funnel .fnote{font-size:13px;color:var(--ink-700)}
-.funnel .fnote b{color:var(--ink-900);font-weight:600}
-.funnel .fdef{margin-top:16px;font-size:13px;color:var(--ink-700)}
-.leak{background:var(--brand-100);border-radius:16px;padding:20px 22px}
-.leak h3{font-size:17px;color:var(--brand-900);margin-bottom:6px}
-.leak p{font-size:14px;color:var(--ink-900)}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-700);margin-bottom:12px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.funnel .bar{height:44px;border:1.5px solid var(--ink);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--ink)}
+.funnel .fnote{font-size:13px;color:var(--ink-2)}
+.funnel .fnote b{color:var(--ink);font-weight:600}
+.funnel .fdef{margin-top:16px;font-size:13px;color:var(--ink-3)}
+.leak{background:var(--pink-50);border:1.5px solid var(--ink);border-radius:20px;padding:20px 22px}
+.leak h3{font-size:26px;color:var(--ink);margin-bottom:6px}
+.leak p{font-size:14px;color:var(--ink)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;border:1.5px solid var(--ink)}
 .chan{display:grid;gap:14px}
 .crow{display:grid;grid-template-columns:170px 1fr 48px;gap:14px;align-items:center;font-size:14px}
 .crow .ctr{display:grid;gap:4px}
-.crow .ctr div{height:12px;border-radius:3px;min-width:0}
-.crow .val{text-align:right;color:var(--ink-700);font-weight:500}
-.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
-.pill.ok{background:var(--brand-100);color:var(--brand-900)}
-.pill.fix{background:var(--paper);color:var(--ink-700);border:1px solid var(--line)}
+.crow .ctr div{height:12px;border-radius:4px;min-width:0;border:1.5px solid var(--ink)}
+.crow .val{text-align:right;color:var(--ink-2);font-weight:500}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;color:var(--ink)}
+.pill.ok{background:var(--mint)}
+.pill.fix{background:var(--orange)}
 ul.fig{list-style:none}
-ul.fig li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+ul.fig li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
 ul.fig li:first-child{border-top:0;padding-top:4px}
-ul.fig .f{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--brand-700)}
-.prio{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
-.prio .n{width:36px;height:36px;border-radius:50%;background:var(--brand-600);color:#fff;font-family:var(--font-display);font-weight:600;font-size:17px;display:grid;place-items:center}
+ul.fig .f{font-family:var(--serif);font-size:34px;line-height:1;color:var(--pink-dark)}
+.prio{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.prio .n{width:40px;height:40px;border-radius:50%;background:var(--pink);border:1.5px solid var(--ink);color:var(--ink);font-family:var(--serif);font-size:24px;display:grid;place-items:center}
+.prio:nth-child(2) .n{background:var(--orange)}
+.prio:nth-child(3) .n{background:var(--lila)}
 .prio p{font-size:14px}
-footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
+footer{margin-top:40px;font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+footer svg{flex:none}
 @media (max-width:900px){
   .g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}
   .call{grid-template-columns:1fr}
+  .score{justify-self:start}
   .brow{grid-template-columns:110px 1fr 90px}
   .funnel .frow{grid-template-columns:1fr}
   .crow{grid-template-columns:110px 1fr 40px}
   .srow{grid-template-columns:120px 1fr 44px}
   .run,.colhead{grid-template-columns:1fr 1fr}
   header{flex-direction:column;align-items:flex-start}
+  h1{font-size:34px}
 }
 </style>
 </head>
@@ -391,23 +400,23 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
   <section class="tab" id="mensual">
     <div class="card">
       <div class="overline">Reporte mensual</div>
-      <h2 style="font-size:24px;margin-top:6px">Octubre 2026</h2>
+      <h2 style="font-size:36px;margin-top:6px">Octubre 2026</h2>
       <div class="sub" style="margin-bottom:0">Generado solo el 1 de noviembre a las 8:00. Se compara contra septiembre.</div>
     </div>
 
     <div class="grid g4 mt">
       <div class="card kpi"><div class="label">Ingresos cerrados</div><div class="num">$275 k</div><div class="delta">+$85 k vs. septiembre</div>
-        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: $190 k" style="width:69%;background:#F4A3D0"></div></div></div>
-        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: $275 k" style="width:100%;background:#E5158C"></div></div></div></div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: $190 k" style="width:69%;background:#B98AF5"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: $275 k" style="width:100%;background:#E0529C"></div></div></div></div>
       <div class="card kpi"><div class="label">Reuniones realizadas</div><div class="num">18</div><div class="delta">+4 vs. septiembre</div>
-        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 14 reuniones" style="width:78%;background:#F4A3D0"></div></div></div>
-        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 18 reuniones" style="width:100%;background:#E5158C"></div></div></div></div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 14 reuniones" style="width:78%;background:#B98AF5"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 18 reuniones" style="width:100%;background:#E0529C"></div></div></div></div>
       <div class="card kpi"><div class="label">Tasa de cierre</div><div class="num">22%</div><div class="delta">+3 puntos vs. septiembre</div>
-        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 19%" style="width:86%;background:#F4A3D0"></div></div></div>
-        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 22%" style="width:100%;background:#E5158C"></div></div></div></div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 19%" style="width:86%;background:#B98AF5"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 22%" style="width:100%;background:#E0529C"></div></div></div></div>
       <div class="card kpi"><div class="label">Ciclo de venta</div><div class="num">33 días</div><div class="delta">4 días menos que en septiembre</div>
-        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 37 días" style="width:100%;background:#F4A3D0"></div></div></div>
-        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 33 días" style="width:89%;background:#E5158C"></div></div></div></div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 37 días" style="width:100%;background:#B98AF5"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 33 días" style="width:89%;background:#E0529C"></div></div></div></div>
     </div>
 
     <div class="sec"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><h2>Embudo de cierre</h2></div>
@@ -420,10 +429,10 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
 
     <div class="card funnel mt">
       <div class="ftitle">Agendadas <i>→</i> realizadas <i>→</i> calificadas <i>→</i> ganadas</div>
-      <div class="frow"><div class="ftrack"><div class="bar" data-tip="25 reuniones agendadas en octubre" style="width:100%;background:#F4A3D0;color:var(--ink-900)">25 Agendadas</div></div><div class="fnote"><b>25</b> reuniones en el calendario</div></div>
-      <div class="frow"><div class="ftrack"><div class="bar" data-tip="18 reuniones realizadas" style="width:72%;background:#EE6FB6;color:var(--ink-900)">18 Realizadas</div></div><div class="fnote"><b>72%</b> asistieron · 5 no llegaron + 2 reprogramadas</div></div>
-      <div class="frow"><div class="ftrack"><div class="bar" data-tip="10 calificadas: tenían presupuesto, urgencia y decidían" style="width:40%;background:#E5158C;color:#fff">10 Calificadas</div></div><div class="fnote"><b>56%</b> de las realizadas · 8 no eran del cliente ideal</div></div>
-      <div class="frow"><div class="ftrack"><div class="bar" data-tip="4 ventas cerradas" style="width:16%;min-width:112px;background:#7E0C4D;color:#fff">4 Ganadas</div></div><div class="fnote"><b>40%</b> de las calificadas</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="25 reuniones agendadas en octubre" style="width:100%;background:#B98AF5">25 Agendadas</div></div><div class="fnote"><b>25</b> reuniones en el calendario</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="18 reuniones realizadas" style="width:72%;background:#F5A33A">18 Realizadas</div></div><div class="fnote"><b>72%</b> asistieron · 5 no llegaron + 2 reprogramadas</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="10 calificadas: tenían presupuesto, urgencia y decidían" style="width:40%;background:#E0529C">10 Calificadas</div></div><div class="fnote"><b>56%</b> de las realizadas · 8 no eran del cliente ideal</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="4 ventas cerradas" style="width:16%;min-width:112px;background:#8FE0A0">4 Ganadas</div></div><div class="fnote"><b>40%</b> de las calificadas</div></div>
       <div class="fdef">Calificada: encaja con el cliente ideal, tiene presupuesto y es quien decide.</div>
     </div>
 
@@ -436,19 +445,19 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
       <div class="card">
         <h2>Reuniones y ventas por canal</h2>
         <div class="sub">De dónde llegaron las 18 reuniones</div>
-        <div class="legend"><span><i style="background:#F4A3D0"></i>Reuniones</span><span><i style="background:#E5158C"></i>Ganadas</span></div>
+        <div class="legend"><span><i style="background:#B98AF5"></i>Reuniones</span><span><i style="background:#E0529C"></i>Ganadas</span></div>
         <div class="chan">
-          <div class="crow"><span>Campaña a arquitectura</span><div class="ctr"><div data-tip="Campaña a arquitectura: 7 reuniones" style="width:100%;background:#F4A3D0"></div><div data-tip="Campaña a arquitectura: 2 ganadas" style="width:29%;background:#E5158C"></div></div><span class="val">7 · 2</span></div>
-          <div class="crow"><span>Publicaciones de LinkedIn</span><div class="ctr"><div data-tip="Publicaciones de LinkedIn: 5 reuniones" style="width:71%;background:#F4A3D0"></div><div data-tip="Publicaciones de LinkedIn: 1 ganada" style="width:14%;background:#E5158C"></div></div><span class="val">5 · 1</span></div>
-          <div class="crow"><span>Referidos</span><div class="ctr"><div data-tip="Referidos: 4 reuniones" style="width:57%;background:#F4A3D0"></div><div data-tip="Referidos: 1 ganada" style="width:14%;background:#E5158C"></div></div><span class="val">4 · 1</span></div>
-          <div class="crow"><span>Otros</span><div class="ctr"><div data-tip="Otros: 2 reuniones" style="width:29%;background:#F4A3D0"></div><div data-tip="Otros: 0 ganadas" style="width:0;background:#E5158C"></div></div><span class="val">2 · 0</span></div>
+          <div class="crow"><span>Campaña a arquitectura</span><div class="ctr"><div data-tip="Campaña a arquitectura: 7 reuniones" style="width:100%;background:#B98AF5"></div><div data-tip="Campaña a arquitectura: 2 ganadas" style="width:29%;background:#E0529C"></div></div><span class="val">7 · 2</span></div>
+          <div class="crow"><span>Publicaciones de LinkedIn</span><div class="ctr"><div data-tip="Publicaciones de LinkedIn: 5 reuniones" style="width:71%;background:#B98AF5"></div><div data-tip="Publicaciones de LinkedIn: 1 ganada" style="width:14%;background:#E0529C"></div></div><span class="val">5 · 1</span></div>
+          <div class="crow"><span>Referidos</span><div class="ctr"><div data-tip="Referidos: 4 reuniones" style="width:57%;background:#B98AF5"></div><div data-tip="Referidos: 1 ganada" style="width:14%;background:#E0529C"></div></div><span class="val">4 · 1</span></div>
+          <div class="crow"><span>Otros</span><div class="ctr"><div data-tip="Otros: 2 reuniones" style="width:29%;background:#B98AF5"></div><div data-tip="Otros: 0 ganadas" style="width:0;background:#E0529C"></div></div><span class="val">2 · 0</span></div>
         </div>
         <div class="callout">La campaña a arquitectura trajo 7 reuniones y 2 ventas. Es el canal con más cierres y el mejor porcentaje (29%).</div>
       </div>
       <div class="card">
         <h2>Por qué no avanzaron</h2>
         <div class="sub">11 reuniones que no terminaron en venta ni siguen abiertas</div>
-        <div class="bars">
+        <div class="bars warm">
           <div class="srow"><span>Sin presupuesto</span><div class="track"><div data-tip="Sin presupuesto: 4 reuniones" style="width:100%"></div></div><span class="val">4</span></div>
           <div class="srow"><span>Lo quieren hacer solos</span><div class="track"><div data-tip="Lo quieren hacer solos: 2 reuniones" style="width:50%"></div></div><span class="val">2</span></div>
           <div class="srow"><span>No es quien decide</span><div class="track"><div data-tip="No es quien decide: 2 reuniones" style="width:50%"></div></div><span class="val">2</span></div>
@@ -490,7 +499,7 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
     </div>
   </section>
 
-  <footer>Demostración de FluencIA. Todos los nombres, cifras y empresas son inventados para mostrar cómo quedaría el sistema.</footer>
+  <footer><svg width="16" height="20" viewBox="60 36 200 258" aria-hidden="true"><path d="M160 290 C95 290 62 245 68 195 C72 160 92 140 100 118 C108 140 116 150 126 150 C118 115 132 70 170 40 C166 80 188 100 205 118 C212 105 214 92 212 80 C240 110 258 150 254 195 C250 250 215 290 160 290 Z" fill="#F5A33A"/><path d="M160 286 C122 286 104 258 108 228 C111 204 126 192 134 174 C141 194 150 200 158 200 C156 178 166 158 184 144 C184 170 202 188 210 212 C220 250 200 286 160 286 Z" fill="#FFC24D"/><path d="M160 282 C138 282 128 266 131 248 C133 234 142 226 147 216 C152 228 158 232 164 230 C164 218 170 208 180 202 C182 218 192 230 194 246 C197 268 182 282 160 282 Z" fill="#FFE38A"/></svg><span>Demostración de FluencIA. Todos los nombres, cifras y empresas son inventados para mostrar cómo quedaría el sistema.</span></footer>
 </div>
 <div id="tip"></div>
 <div id="toast" role="status"></div>
@@ -506,12 +515,12 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
 
 <script>
 const stages=[
-  {n:"Nuevo",c:9,v:380,col:"#F4A3D0"},
-  {n:"Contactado",c:7,v:520,col:"#EE6FB6"},
-  {n:"Llamada agendada",c:5,v:610,col:"#E5158C"},
-  {n:"Propuesta enviada",c:4,v:480,col:"#CA127B"},
-  {n:"Negociación",c:3,v:410,col:"#A10F63"},
-  {n:"Cerrado ganado",c:2,v:310,col:"#7E0C4D"}
+  {n:"Nuevo",c:9,v:380,col:"#DCCBFB"},
+  {n:"Contactado",c:7,v:520,col:"#B98AF5"},
+  {n:"Llamada agendada",c:5,v:610,col:"#F5A33A"},
+  {n:"Propuesta enviada",c:4,v:480,col:"#E0529C"},
+  {n:"Negociación",c:3,v:410,col:"#B8337A"},
+  {n:"Cerrado ganado",c:2,v:310,col:"#8FE0A0"}
 ];
 const wl=["S1","S2","S3","S4","S5","S6","S7","S8"];
 const weeks=[3,5,4,6,7,5,8,9];
@@ -547,22 +556,22 @@ function chart(id,type,vals,o){
   const W=480,H=210,pl=46,pr=8,pb=26,pt=12,ch=H-pb-pt,gap=(W-pl-pr)/vals.length;
   const lo=o.min||0,hi=o.max,Y=v=>pt+ch-((v-lo)/(hi-lo))*ch;
   let g="";
-  o.ticks.forEach(t=>{const y=Y(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E8D0D0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#533F5B">${o.ft(t)}</text>`});
+  o.ticks.forEach(t=>{const y=Y(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E6DCE0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#4A4150">${o.ft(t)}</text>`});
   const cx=i=>pl+i*gap+gap/2;
   if(type==="bar"){
     const bw=26;
     vals.forEach((v,i)=>{
       const h=(v-lo)/(hi-lo)*ch,x=cx(i)-bw/2,y=pt+ch-h;
-      if(h>=6) g+=`<path d="M${x} ${y+h}V${y+4}Q${x} ${y} ${x+4} ${y}H${x+bw-4}Q${x+bw} ${y} ${x+bw} ${y+4}V${y+h}Z" fill="#E5158C"/>`;
+      if(h>=6) g+=`<path d="M${x} ${y+h}V${y+4}Q${x} ${y} ${x+4} ${y}H${x+bw-4}Q${x+bw} ${y} ${x+bw} ${y+4}V${y+h}Z" fill="${o.col}" stroke="#1B1620" stroke-width="1.5"/>`;
     });
   } else {
     const pts=vals.map((v,i)=>[cx(i),Y(v)]);
-    g+=`<path d="M${pts.map(p=>p.join(" ")).join("L")}" fill="none" stroke="#E5158C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#E5158C" stroke="#FFFFFF" stroke-width="2"/>`});
+    g+=`<path d="M${pts.map(p=>p.join(" ")).join("L")}" fill="none" stroke="${o.col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${o.col}" stroke="#1B1620" stroke-width="1.5"/>`});
   }
   vals.forEach((v,i)=>{
     g+=`<rect data-tip="${wl[i]}: ${o.tip(v)}" x="${pl+i*gap}" y="${pt}" width="${gap}" height="${ch}" fill="rgba(0,0,0,0)"/>`;
-    g+=`<text x="${cx(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#533F5B">${wl[i]}</text>`;
+    g+=`<text x="${cx(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#4A4150">${wl[i]}</text>`;
   });
   document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label}">${g}</svg>`;
 }
@@ -571,11 +580,11 @@ const maxV=Math.max(...stages.map(s=>s.v));
 document.getElementById("stages").innerHTML=stages.map(s=>
  `<div class="brow"><span>${s.n}</span><div class="track"><div data-tip="${s.n}: ${s.c} deals, ${fmt(s.v)}" style="width:${s.v/maxV*100}%;background:${s.col}"></div></div><span class="val">${s.c} deals · ${fmt(s.v)}</span></div>`).join("");
 // gráficas
-chart("weeks","bar",weeks,{max:10,ticks:[0,5,10],ft:t=>t,tip:v=>v+" reuniones",label:"Reuniones agendadas por semana, últimas 8 semanas: "+weeks.join(", ")});
-chart("trend","line",trend,{min:1.5,max:2.5,ticks:[1.5,2,2.5],ft:t=>"$"+t.toFixed(1)+" M",tip:v=>"$"+v.toFixed(1)+" M en deals abiertos",label:"Valor del pipeline por semana, de 1.7 a 2.4 millones de pesos"});
-chart("close","line",closeRate,{min:0,max:30,ticks:[0,10,20,30],ft:t=>t+"%",tip:v=>v+"% de cierre",label:"Tasa de cierre por semana, de 17% a 24%"});
-chart("revenue","bar",revenue,{max:200,ticks:[0,100,200],ft:t=>"$"+t+" k",tip:v=>fmt(v)+" cerrados",label:"Ingresos cerrados por semana en miles de pesos: "+revenue.join(", ")});
-chart("commission","bar",commission,{max:20,ticks:[0,10,20],ft:t=>"$"+t+" k",tip:v=>"$"+v.toFixed(1)+" k de comisión",label:"Comisión por semana en miles de pesos: "+commission.join(", ")});
+chart("weeks","bar",weeks,{col:"#B98AF5",max:10,ticks:[0,5,10],ft:t=>t,tip:v=>v+" reuniones",label:"Reuniones agendadas por semana, últimas 8 semanas: "+weeks.join(", ")});
+chart("trend","line",trend,{col:"#E0529C",min:1.5,max:2.5,ticks:[1.5,2,2.5],ft:t=>"$"+t.toFixed(1)+" M",tip:v=>"$"+v.toFixed(1)+" M en deals abiertos",label:"Valor del pipeline por semana, de 1.7 a 2.4 millones de pesos"});
+chart("close","line",closeRate,{col:"#F5A33A",min:0,max:30,ticks:[0,10,20,30],ft:t=>t+"%",tip:v=>v+"% de cierre",label:"Tasa de cierre por semana, de 17% a 24%"});
+chart("revenue","bar",revenue,{col:"#8FE0A0",max:200,ticks:[0,100,200],ft:t=>"$"+t+" k",tip:v=>fmt(v)+" cerrados",label:"Ingresos cerrados por semana en miles de pesos: "+revenue.join(", ")});
+chart("commission","bar",commission,{col:"#F5A33A",max:20,ticks:[0,10,20],ft:t=>"$"+t+" k",tip:v=>"$"+v.toFixed(1)+" k de comisión",label:"Comisión por semana en miles de pesos: "+commission.join(", ")});
 // calificación por dimensión
 document.getElementById("dims").innerHTML=dims.map(d=>
  `<div class="srow"><span>${d[0]}</span><div class="track"><div data-tip="${d[0]}: ${d[1]} de 100" style="width:${d[1]}%"></div></div><span class="val">${d[1]}</span></div>`).join("");
