@@ -119,11 +119,54 @@ td.r,th.r{text-align:right;padding-right:0}
 .sheet .close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink-700);cursor:pointer}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink-900);color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30;max-width:90vw}
 #tip{position:fixed;pointer-events:none;background:var(--ink-900);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .08s;z-index:9;white-space:nowrap}
+.mb{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-size:11px;color:var(--ink-700);margin-top:6px}
+.kpi .delta+.mb{margin-top:12px}
+.mb .tr{height:6px}
+.mb .tr div{height:6px;border-radius:3px}
+.sec{display:flex;align-items:center;gap:10px;margin:32px 0 14px}
+.sec h2{font-size:20px}
+.sec .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-100);color:var(--brand-700);display:grid;place-items:center;flex:none}
+.tint{border-radius:16px;padding:20px 22px}
+.tint .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-700)}
+.tint .big{font-family:var(--font-display);font-weight:600;font-size:46px;line-height:1.05;margin-top:8px}
+.tint .note{font-size:13px;color:var(--ink-700);margin-top:6px}
+.t1{background:var(--brand-100)}
+.t2{background:var(--brand-50);border:1px solid var(--brand-100)}
+.t3{background:var(--surface);border:1px solid var(--line)}
+.funnel .ftitle{font-weight:600;font-size:15px;margin-bottom:6px}
+.funnel .ftitle i{font-style:normal;color:var(--ink-500);margin:0 4px}
+.funnel .frow{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:center;margin-top:10px}
+.funnel .bar{height:44px;border-radius:10px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.funnel .fnote{font-size:13px;color:var(--ink-700)}
+.funnel .fnote b{color:var(--ink-900);font-weight:600}
+.funnel .fdef{margin-top:16px;font-size:13px;color:var(--ink-700)}
+.leak{background:var(--brand-100);border-radius:16px;padding:20px 22px}
+.leak h3{font-size:17px;color:var(--brand-900);margin-bottom:6px}
+.leak p{font-size:14px;color:var(--ink-900)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-700);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.chan{display:grid;gap:14px}
+.crow{display:grid;grid-template-columns:170px 1fr 48px;gap:14px;align-items:center;font-size:14px}
+.crow .ctr{display:grid;gap:4px}
+.crow .ctr div{height:12px;border-radius:3px;min-width:0}
+.crow .val{text-align:right;color:var(--ink-700);font-weight:500}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--brand-100);color:var(--brand-900)}
+.pill.fix{background:var(--paper);color:var(--ink-700);border:1px solid var(--line)}
+ul.fig{list-style:none}
+ul.fig li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+ul.fig li:first-child{border-top:0;padding-top:4px}
+ul.fig .f{font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--brand-700)}
+.prio{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.prio .n{width:36px;height:36px;border-radius:50%;background:var(--brand-600);color:#fff;font-family:var(--font-display);font-weight:600;font-size:17px;display:grid;place-items:center}
+.prio p{font-size:14px}
 footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
 @media (max-width:900px){
   .g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}
   .call{grid-template-columns:1fr}
   .brow{grid-template-columns:110px 1fr 90px}
+  .funnel .frow{grid-template-columns:1fr}
+  .crow{grid-template-columns:110px 1fr 40px}
   .srow{grid-template-columns:120px 1fr 44px}
   .run,.colhead{grid-template-columns:1fr 1fr}
   header{flex-direction:column;align-items:flex-start}
@@ -353,41 +396,97 @@ footer{margin-top:40px;font-size:13px;color:var(--ink-700)}
     </div>
 
     <div class="grid g4 mt">
-      <div class="card kpi"><div class="label">Ingresos cerrados</div><div class="num">$275 k</div><div class="delta">+$85 k vs. septiembre</div></div>
-      <div class="card kpi"><div class="label">Reuniones</div><div class="num">18</div><div class="delta">+4 vs. septiembre</div></div>
-      <div class="card kpi"><div class="label">Tasa de cierre</div><div class="num">20%</div><div class="delta">+3 puntos vs. septiembre</div></div>
-      <div class="card kpi"><div class="label">Ciclo de venta</div><div class="num">33 días</div><div class="delta">4 días menos que en septiembre</div></div>
+      <div class="card kpi"><div class="label">Ingresos cerrados</div><div class="num">$275 k</div><div class="delta">+$85 k vs. septiembre</div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: $190 k" style="width:69%;background:#F4A3D0"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: $275 k" style="width:100%;background:#E5158C"></div></div></div></div>
+      <div class="card kpi"><div class="label">Reuniones realizadas</div><div class="num">18</div><div class="delta">+4 vs. septiembre</div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 14 reuniones" style="width:78%;background:#F4A3D0"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 18 reuniones" style="width:100%;background:#E5158C"></div></div></div></div>
+      <div class="card kpi"><div class="label">Tasa de cierre</div><div class="num">22%</div><div class="delta">+3 puntos vs. septiembre</div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 19%" style="width:86%;background:#F4A3D0"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 22%" style="width:100%;background:#E5158C"></div></div></div></div>
+      <div class="card kpi"><div class="label">Ciclo de venta</div><div class="num">33 días</div><div class="delta">4 días menos que en septiembre</div>
+        <div class="mb"><span>Sep</span><div class="tr"><div data-tip="Septiembre: 37 días" style="width:100%;background:#F4A3D0"></div></div></div>
+        <div class="mb"><span>Oct</span><div class="tr"><div data-tip="Octubre: 33 días" style="width:89%;background:#E5158C"></div></div></div></div>
+    </div>
+
+    <div class="sec"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><h2>Embudo de cierre</h2></div>
+
+    <div class="grid g3">
+      <div class="tint t1"><div class="label">Cierre en reuniones calificadas</div><div class="big">40%</div><div class="note">4 de 10 reuniones con clientes ideales terminaron en venta.</div></div>
+      <div class="tint t2"><div class="label">Cierre en todas las reuniones</div><div class="big">22%</div><div class="note">4 de 18. La diferencia son las reuniones que no eran del cliente ideal.</div></div>
+      <div class="tint t3"><div class="label">Cierre en deals decididos</div><div class="big">57%</div><div class="note">4 ganados y 3 perdidos. Otros 3 siguen abiertos.</div></div>
+    </div>
+
+    <div class="card funnel mt">
+      <div class="ftitle">Agendadas <i>→</i> realizadas <i>→</i> calificadas <i>→</i> ganadas</div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="25 reuniones agendadas en octubre" style="width:100%;background:#F4A3D0;color:var(--ink-900)">25 Agendadas</div></div><div class="fnote"><b>25</b> reuniones en el calendario</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="18 reuniones realizadas" style="width:72%;background:#EE6FB6;color:var(--ink-900)">18 Realizadas</div></div><div class="fnote"><b>72%</b> asistieron · 5 no llegaron + 2 reprogramadas</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="10 calificadas: tenían presupuesto, urgencia y decidían" style="width:40%;background:#E5158C;color:#fff">10 Calificadas</div></div><div class="fnote"><b>56%</b> de las realizadas · 8 no eran del cliente ideal</div></div>
+      <div class="frow"><div class="ftrack"><div class="bar" data-tip="4 ventas cerradas" style="width:16%;min-width:112px;background:#7E0C4D;color:#fff">4 Ganadas</div></div><div class="fnote"><b>40%</b> de las calificadas</div></div>
+      <div class="fdef">Calificada: encaja con el cliente ideal, tiene presupuesto y es quien decide.</div>
+    </div>
+
+    <div class="leak mt">
+      <h3>La mayor fuga está antes de la reunión</h3>
+      <p>Solo 10 de las 18 reuniones realizadas (56%) eran de clientes ideales. Las otras 8 no tenían presupuesto, querían armarlo por su cuenta o hablaron con alguien que no decide. Con los clientes ideales se cerraron 4 de 7 decididos (57%). La prioridad de noviembre es filtrar mejor antes de agendar.</p>
     </div>
 
     <div class="grid g2 mt">
       <div class="card">
-        <h2>Qué funcionó</h2>
+        <h2>Reuniones y ventas por canal</h2>
+        <div class="sub">De dónde llegaron las 18 reuniones</div>
+        <div class="legend"><span><i style="background:#F4A3D0"></i>Reuniones</span><span><i style="background:#E5158C"></i>Ganadas</span></div>
+        <div class="chan">
+          <div class="crow"><span>Campaña a arquitectura</span><div class="ctr"><div data-tip="Campaña a arquitectura: 7 reuniones" style="width:100%;background:#F4A3D0"></div><div data-tip="Campaña a arquitectura: 2 ganadas" style="width:29%;background:#E5158C"></div></div><span class="val">7 · 2</span></div>
+          <div class="crow"><span>Publicaciones de LinkedIn</span><div class="ctr"><div data-tip="Publicaciones de LinkedIn: 5 reuniones" style="width:71%;background:#F4A3D0"></div><div data-tip="Publicaciones de LinkedIn: 1 ganada" style="width:14%;background:#E5158C"></div></div><span class="val">5 · 1</span></div>
+          <div class="crow"><span>Referidos</span><div class="ctr"><div data-tip="Referidos: 4 reuniones" style="width:57%;background:#F4A3D0"></div><div data-tip="Referidos: 1 ganada" style="width:14%;background:#E5158C"></div></div><span class="val">4 · 1</span></div>
+          <div class="crow"><span>Otros</span><div class="ctr"><div data-tip="Otros: 2 reuniones" style="width:29%;background:#F4A3D0"></div><div data-tip="Otros: 0 ganadas" style="width:0;background:#E5158C"></div></div><span class="val">2 · 0</span></div>
+        </div>
+        <div class="callout">La campaña a arquitectura trajo 7 reuniones y 2 ventas. Es el canal con más cierres y el mejor porcentaje (29%).</div>
+      </div>
+      <div class="card">
+        <h2>Por qué no avanzaron</h2>
+        <div class="sub">11 reuniones que no terminaron en venta ni siguen abiertas</div>
+        <div class="bars">
+          <div class="srow"><span>Sin presupuesto</span><div class="track"><div data-tip="Sin presupuesto: 4 reuniones" style="width:100%"></div></div><span class="val">4</span></div>
+          <div class="srow"><span>Lo quieren hacer solos</span><div class="track"><div data-tip="Lo quieren hacer solos: 2 reuniones" style="width:50%"></div></div><span class="val">2</span></div>
+          <div class="srow"><span>No es quien decide</span><div class="track"><div data-tip="No es quien decide: 2 reuniones" style="width:50%"></div></div><span class="val">2</span></div>
+          <div class="srow"><span>Eligió otra empresa</span><div class="track"><div data-tip="Eligió otra empresa: 2 reuniones" style="width:50%"></div></div><span class="val">2</span></div>
+          <div class="srow"><span>Sin urgencia</span><div class="track"><div data-tip="Sin urgencia: 1 reunión" style="width:25%"></div></div><span class="val">1</span></div>
+        </div>
+        <div class="callout">8 de las 11 se pudieron detectar antes de agendar con 2 preguntas: presupuesto y quién decide.</div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <div class="pill ok">Repetir</div>
+        <h2 style="margin-top:10px">Qué funcionó</h2>
         <div class="sub">Lo que conviene repetir</div>
-        <ul class="list">
-          <li><strong>El seguimiento en las primeras 24 horas.</strong> Los deals con respuesta ese mismo día cerraron el doble.</li>
-          <li><strong>Las llamadas con resumen previo.</strong> Subieron 6 puntos en calificación.</li>
-          <li><strong>La campaña a despachos de arquitectura.</strong> 4 de cada 10 contestaron.</li>
+        <ul class="fig">
+          <li><span class="f">2x</span><div><strong>El seguimiento en las primeras 24 horas.</strong> Los deals con respuesta ese mismo día cerraron el doble.</div></li>
+          <li><span class="f">+6</span><div><strong>Las llamadas con resumen previo.</strong> Subieron 6 puntos en calificación.</div></li>
+          <li><span class="f">4/10</span><div><strong>La campaña a despachos de arquitectura.</strong> 4 de cada 10 contestaron.</div></li>
         </ul>
       </div>
       <div class="card">
-        <h2>Qué ajustar</h2>
+        <div class="pill fix">Ajustar</div>
+        <h2 style="margin-top:10px">Qué ajustar</h2>
         <div class="sub">Donde se perdió tiempo o dinero</div>
-        <ul class="list">
-          <li><strong>Manejo de objeciones.</strong> Es la dimensión más baja en las llamadas calificadas.</li>
-          <li><strong>6 deals sin contacto en más de 7 días.</strong> Dos de ellos ya tenían propuesta enviada.</li>
-          <li><strong>Propuestas sin fecha de cierre.</strong> 5 de 12 no tienen siguiente paso agendado.</li>
+        <ul class="fig">
+          <li><span class="f">61</span><div><strong>Manejo de objeciones.</strong> Es la dimensión más baja en las llamadas calificadas.</div></li>
+          <li><span class="f">6</span><div><strong>Deals sin contacto en más de 7 días.</strong> Dos de ellos ya tenían propuesta enviada.</div></li>
+          <li><span class="f">5/12</span><div><strong>Propuestas sin fecha de cierre.</strong> No tienen siguiente paso agendado.</div></li>
         </ul>
       </div>
     </div>
 
-    <div class="card mt">
-      <h2>Prioridades de noviembre</h2>
-      <div class="sub">Propuestas por el sistema a partir de los datos del mes</div>
-      <ul class="list">
-        <li><strong>1.</strong> Preparar respuestas a las 3 objeciones más frecuentes y subirlas a Posicionamiento y objeciones.</li>
-        <li><strong>2.</strong> Recuperar los 6 deals fríos con un correo de seguimiento esta semana.</li>
-        <li><strong>3.</strong> Repetir la campaña de arquitectura con una lista nueva de 60 contactos.</li>
-      </ul>
+    <div class="sec"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h2>Prioridades de noviembre</h2></div>
+    <div class="grid g3">
+      <div class="card prio"><span class="n">1</span><p><strong>Filtrar antes de agendar.</strong> Agregar 2 preguntas de presupuesto y quién decide al formulario de la reunión.</p></div>
+      <div class="card prio"><span class="n">2</span><p><strong>Preparar las 3 objeciones más frecuentes.</strong> Subir las respuestas a Posicionamiento y objeciones.</p></div>
+      <div class="card prio"><span class="n">3</span><p><strong>Recuperar 6 deals fríos.</strong> Enviar un correo de seguimiento esta semana y repetir la campaña de arquitectura con 60 contactos nuevos.</p></div>
     </div>
   </section>
 
@@ -532,11 +631,11 @@ document.querySelectorAll(".actions").forEach(el=>{
   const b=(cls,icon,txt,act)=>`<button type="button" class="btn ${cls}" data-act="${act}">${icon}${txt}</button>`;
   el.innerHTML=
     b("primary",I.file,"Resumen completo","brief")+
-    b("",I.user,"LinkedIn","En el sistema real abre el perfil de LinkedIn de esta persona")+
-    b("",I.globe,"Sitio web","En el sistema real abre el sitio web de la empresa")+
-    b("",I.video,"Unirse a la llamada","En el sistema real abre la videollamada")+
-    b("",I.mail,"Correo","En el sistema real abre un correo nuevo para esta persona")+
-    b("",I.phone,el.dataset.phone,"En el sistema real llama a este número");
+    b("",I.user,"LinkedIn","En el tablero de tu empresa abre el perfil de LinkedIn de esta persona")+
+    b("",I.globe,"Sitio web","En el tablero de tu empresa abre el sitio web de la empresa")+
+    b("",I.video,"Unirse a la llamada","En el tablero de tu empresa abre la videollamada")+
+    b("",I.mail,"Correo","En el tablero de tu empresa abre un correo nuevo para esta persona")+
+    b("",I.phone,el.dataset.phone,"En el tablero de tu empresa llama a este número");
   el.querySelectorAll(".btn").forEach(btn=>btn.addEventListener("click",()=>{
     btn.dataset.act==="brief"?openBrief(i):say(btn.dataset.act);
   }));
